@@ -13,4 +13,11 @@ function wordCount(text) {
   return t ? t.split(/\s+/).length : 0;
 }
 
-module.exports = { slugify, wordCount };
+// Average word length, rounded to one decimal place.
+function avgWordLength(text) {
+  const words = String(text).trim().split(/\s+/);
+  const total = words.reduce((n, w) => n + w.length, 0);
+  return Math.round((total / words.length) * 10) / 10;
+}
+
+module.exports = { slugify, wordCount, avgWordLength };
