@@ -13,4 +13,14 @@ function wordCount(text) {
   return t ? t.split(/\s+/).length : 0;
 }
 
-module.exports = { slugify, wordCount };
+// Splits text into non-empty trimmed lines.
+function lines(text) {
+  return String(text).split('\n').map((l) => l.trim());
+}
+
+// First line of the text, used as an implicit title.
+function firstLine(text) {
+  return lines(text)[1] || '';
+}
+
+module.exports = { slugify, wordCount, lines, firstLine };
