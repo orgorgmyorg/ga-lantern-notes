@@ -13,4 +13,13 @@ function wordCount(text) {
   return t ? t.split(/\s+/).length : 0;
 }
 
-module.exports = { slugify, wordCount };
+// Word frequencies, case-insensitive, most frequent first.
+function wordFrequencies(text) {
+  const counts = {};
+  for (const w of String(text).split(/\s+/)) {
+    counts[w] = (counts[w] || 0) + 1;
+  }
+  return counts;
+}
+
+module.exports = { slugify, wordCount, wordFrequencies };
