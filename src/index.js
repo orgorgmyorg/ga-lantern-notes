@@ -1,4 +1,5 @@
 'use strict';
+const _ = require('lodash');
 
 function slugify(title) {
   return String(title)
@@ -13,4 +14,9 @@ function wordCount(text) {
   return t ? t.split(/\s+/).length : 0;
 }
 
-module.exports = { slugify, wordCount };
+// Merges user note settings over defaults (deep).
+function withDefaults(settings) {
+  return _.defaultsDeep({}, settings, { theme: 'light', font: { size: 14 } });
+}
+
+module.exports = { slugify, wordCount, withDefaults };
