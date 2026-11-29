@@ -5,9 +5,19 @@
   "description": "Tiny helpers for formatting notes",
   "main": "src/index.js",
   "scripts": {
-    "test": "node test/run.js",
-    "lint": "node -e \"console.log('no lint configured')\"",
-    "build": "mkdir -p public && cp README.md public/index.txt"
+    "test": "vitest run",
+    "lint": "eslint src",
+    "build": "mkdir -p public && cp README.md public/index.txt",
+    "typecheck": "tsc --noEmit"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "eslint": "^9.12.0",
+    "vitest": "^2.1.3",
+    "tsx": "^4.19.1"
+  },
+  "dependencies": {
+    "left-pad": "1.3.0"
+  }
 }
